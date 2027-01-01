@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUBBLISH: повітряні кульки, Харків</title>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cart.css">
+</head><body>
+<header class="hero"><h1>BUBBLISH</h1><p>м. Харків</p></header>
+<p>Гелієві кульки: емоції, які хочеться дарувати 💫<br>⏰ Працюємо без вихідних<br>🚗 Доставка та самовивіз<br>📍 м. Харків, вул. Чернишевська, 8</p>
+<div class="actions"><a class="gold" href="tel:+380991333076">📞 Подзвонити</a><a href="https://t.me/Bubblish_kh">Telegram</a><a href="https://instagram.com/bubblish_kh">Instagram</a></div>
+<a class="price-btn" href="builder.html">🎈 Збери свій набір</a>
+<a class="price-btn" href="price.html">✨ Ціни на кульки ✨</a>
+<h2 class="sr">Каталог</h2>
+<nav class="folders"><a class="folder" href="vypiska.html"><img src="images/cover-vypiska.jpg" alt=""><span>Виписка 🤍</span></a><a class="folder" href="dlya-nyoho.html"><img src="images/cover-nyoho.jpg" alt=""><span>Для нього</span></a><a class="folder" href="dlya-nei.html"><img src="images/cover-nei.jpg" alt=""><span>Для неї</span></a><a class="folder" href="dytiachi.html"><img src="images/cover-dytiachi.jpg" alt=""><span>Дитячі</span></a><a class="folder" href="figurky.html"><img src="images/cover-figurky.jpg" alt=""><span>Фігурки</span></a></nav>
+<style>
+body{min-height:180vh}
+.hero h1{transform-origin:center;will-change:transform,opacity}
+.hero img{animation:none}
+</style>
+<script>
+const logo = document.querySelector('.hero h1');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function moveLogo() {
+  if (calm) return;
+  const p = Math.min(scrollY / 450, 1);
+  logo.style.transform = `translateY(${p * 20}px) scale(${1 - p * 0.35}) rotate(${p * -6}deg)`;
+  logo.style.opacity = 1 - p * 0.85;
+}
+addEventListener('scroll', moveLogo, { passive: true });
+moveLogo();
+</script>
+<script src="cart.js"></script>
+</body></html>

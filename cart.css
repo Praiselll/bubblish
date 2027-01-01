@@ -1,0 +1,11 @@
+.cart-open{position:fixed;right:16px;bottom:16px;z-index:5;padding:14px 20px;border:0;border-radius:40px;background:#d9b673;color:#141414;font:700 18px Arial,sans-serif;box-shadow:0 4px 16px #0008;cursor:pointer}
+button.add{margin-top:6px;padding:6px 14px;border:0;border-radius:20px;background:#d9b673;color:#141414;font:700 13px Arial,sans-serif;cursor:pointer}
+dialog.cart{width:min(94vw,440px);padding:16px;border:1px solid #d9b673;border-radius:16px;background:#14161a;color:#f4f1ea;font:15px/1.4 Arial,sans-serif;text-align:left}
+dialog.cart::backdrop{background:#000c}
+.cart .row{display:flex;gap:8px;align-items:center;margin:10px 0}
+.cart .row span{flex:1}
+.cart .row button{width:32px;height:32px;border:1px solid #d9b673;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.cart input{width:100%;box-sizing:border-box;margin:4px 0;padding:10px;border:1px solid #555;border-radius:8px;font-size:16px}
+.cart .send,.cart .close{width:100%;margin-top:8px;padding:12px;border:0;border-radius:10px;background:#d9b673;color:#141414;font-weight:700;cursor:pointer}
+.cart .close{background:#2a2e36;color:#fff}
+.cart .send:disabled{opacity:.4}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUBBLISH: збери свій набір</title>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cart.css">
+<style>
+.builder{padding:0 16px 150px;text-align:left}
+.builder h3{color:#d9b673;margin:24px 0 8px}
+.pick{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #333}
+.pick img{width:56px;height:56px;border-radius:8px}
+.pick span{flex:1}
+.pick button{width:36px;height:36px;border:1px solid #d9b673;border-radius:50%;background:none;color:inherit}
+.pick b{min-width:22px;text-align:center}
+textarea{width:100%;box-sizing:border-box;margin-top:16px;padding:10px;font:16px Arial}
+.sum{position:fixed;left:16px;bottom:16px;z-index:5;padding:14px 18px;border:0;border-radius:40px;background:#d9b673;color:#141414;font:700 15px Arial}
+.sum:disabled{background:#555;color:#ddd}
+.colors{display:flex;flex-wrap:wrap;gap:8px}
+.colors button{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border:2px solid #444;border-radius:30px;background:none;color:inherit;cursor:pointer}
+.colors i{width:24px;height:24px;border-radius:50%;border:1px solid #888}
+.colors button[aria-pressed="true"]{border-color:#d9b673;background:#d9b67333}
+.colors[hidden]{display:none}
+.colors{padding:12px 0}
+.pick button.open{width:auto;height:auto;border-radius:20px;padding:6px 14px;cursor:pointer}
+.colors{display:block}
+.colors[hidden]{display:none}
+.color{display:flex;align-items:center;gap:10px;padding:6px 0 6px 16px}
+.color span{flex:1}
+.color button{width:36px;height:36px;border:1px solid #d9b673;border-radius:50%;background:none;color:inherit}
+.color b{min-width:22px;text-align:center}
+.color.on{background:#d9b67333;border-radius:10px}
+.picked{display:block;color:#d9b673;font-size:13px}
+</style></head><body>
+<p><a href="index.html" style="color:#d9b673">← На головну</a></p>
+<h2>Збери свій набір</h2>
+<div class="builder">
+<h3>Латексні кульки, 30 см</h3>
+<div class="pick" data-name="Латексні кульки, 30 см: Без малюнка" data-price="80"><img src="images/latex.jpg" alt=""><span>Без малюнка<br><small>80 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<template id="fill"><div class="colors"><div class="color" data-color="Конфеті"><span>Конфеті</span><button type="button" data-c="-1" aria-label="Конфеті: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Конфеті: більше">+</button></div><div class="color" data-color="Поталь"><span>Поталь</span><button type="button" data-c="-1" aria-label="Поталь: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Поталь: більше">+</button></div><div class="color" data-color="Пінопласт"><span>Пінопласт</span><button type="button" data-c="-1" aria-label="Пінопласт: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Пінопласт: більше">+</button></div><div class="color" data-color="Пір’я"><span>Пір’я</span><button type="button" data-c="-1" aria-label="Пір’я: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Пір’я: більше">+</button></div></div></template>
+<template id="pal"><div class="colors"><div class="color" data-color="Білий"><i style="background:#fff"></i><span>Білий</span><button type="button" data-c="-1" aria-label="Білий: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Білий: більше">+</button></div><div class="color" data-color="Молочний"><i style="background:#f3e9d7"></i><span>Молочний</span><button type="button" data-c="-1" aria-label="Молочний: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Молочний: більше">+</button></div><div class="color" data-color="Рожевий"><i style="background:#f4b6c8"></i><span>Рожевий</span><button type="button" data-c="-1" aria-label="Рожевий: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Рожевий: більше">+</button></div><div class="color" data-color="Червоний"><i style="background:#c81e2b"></i><span>Червоний</span><button type="button" data-c="-1" aria-label="Червоний: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Червоний: більше">+</button></div><div class="color" data-color="Бордовий"><i style="background:#6d1230"></i><span>Бордовий</span><button type="button" data-c="-1" aria-label="Бордовий: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Бордовий: більше">+</button></div><div class="color" data-color="Блакитний"><i style="background:#9fd0f0"></i><span>Блакитний</span><button type="button" data-c="-1" aria-label="Блакитний: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Блакитний: більше">+</button></div><div class="color" data-color="Синій"><i style="background:#1d3a8a"></i><span>Синій</span><button type="button" data-c="-1" aria-label="Синій: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Синій: більше">+</button></div><div class="color" data-color="Зелений"><i style="background:#7d9b76"></i><span>Зелений</span><button type="button" data-c="-1" aria-label="Зелений: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Зелений: більше">+</button></div><div class="color" data-color="Фіолетовий"><i style="background:#9b7fc9"></i><span>Фіолетовий</span><button type="button" data-c="-1" aria-label="Фіолетовий: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Фіолетовий: більше">+</button></div><div class="color" data-color="Золотий"><i style="background:#d4af57"></i><span>Золотий</span><button type="button" data-c="-1" aria-label="Золотий: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Золотий: більше">+</button></div><div class="color" data-color="Срібний"><i style="background:#c3c7cc"></i><span>Срібний</span><button type="button" data-c="-1" aria-label="Срібний: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Срібний: більше">+</button></div><div class="color" data-color="Чорний"><i style="background:#111"></i><span>Чорний</span><button type="button" data-c="-1" aria-label="Чорний: менше">−</button><b>0</b><button type="button" data-c="1" aria-label="Чорний: більше">+</button></div></div></template>
+<div class="pick" data-name="Латексні кульки, 30 см: Хромова" data-price="95"><img src="images/chrome.jpg" alt=""><span>Хромова<br><small>95 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Латексні кульки, 30 см: З наповненням" data-price="95"><img src="images/filled.jpg" alt=""><span>З наповненням<br><small>95 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Латексні кульки, 30 см: Double stuff" data-price="110"><img src="images/double.jpg" alt=""><span>Double stuff<br><small>110 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Латексні кульки, 30 см: Crystal" data-price="90"><img src="images/crystal.jpg" alt=""><span>Crystal<br><small>90 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Латексні кульки, 30 см: Brush" data-price="120"><img src="images/brush.jpg" alt=""><span>Brush<br><small>120 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<h3>Фольговані</h3>
+<div class="pick" data-name="Фольговані: Серце 45 см" data-price="150"><img src="images/heart.jpg" alt=""><span>Серце 45 см<br><small>150 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фольговані: Зірка 45 см" data-price="150"><img src="images/heart.jpg" alt=""><span>Зірка 45 см<br><small>150 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фольговані: Серце 80 см" data-price="650"><img src="images/heart.jpg" alt=""><span>Серце 80 см<br><small>650 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фольговані: Зірка 80 см" data-price="650"><img src="images/heart.jpg" alt=""><span>Зірка 80 см<br><small>650 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фольговані: Серце 90 см" data-price="800"><img src="images/heart.jpg" alt=""><span>Серце 90 см<br><small>800 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фольговані: Зірка 90 см" data-price="800"><img src="images/heart.jpg" alt=""><span>Зірка 90 см<br><small>800 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фольговані: Цифра або літера 80 см" data-price="420"><img src="images/digit.jpg" alt=""><span>Цифра або літера 80 см<br><small>420 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фольговані: Цифра або літера метрова" data-price="520"><img src="images/digit.jpg" alt=""><span>Цифра або літера метрова<br><small>520 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фольговані: Фігурка (від)" data-price="350"><img src="images/figure.jpg" alt=""><span>Фігурка (від)<br><small>350 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<h3>Фігурки з каталогу</h3>
+<div class="pick" data-name="Фігурки: Фольгована фігурка такса (94×67 см)" data-price="600"><img src="images/figurky/1.jpg" alt="" style="object-fit:cover"><span>Фольгована фігурка такса<br><small>94×67 см · 600 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фігурки: Фольгована фігурка метелик блакитний (73×94 см)" data-price="480"><img src="images/figurky/2.jpg" alt="" style="object-fit:cover"><span>Фольгована фігурка метелик блакитний<br><small>73×94 см · 480 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Фігурки: Фольгована фігурка ведмедик в рожевому літачку (81,5×111 см)" data-price="600"><img src="images/figurky/3.jpg" alt="" style="object-fit:cover"><span>Фольгована фігурка ведмедик в рожевому літачку<br><small>81,5×111 см · 600 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<h3>Баблси</h3>
+<div class="pick" data-name="Баблси: Баблс 45 см" data-price="550"><img src="images/bubble.jpg" alt=""><span>Баблс 45 см<br><small>550 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Баблси: Баблс 60 см" data-price="1050"><img src="images/bubble.jpg" alt=""><span>Баблс 60 см<br><small>1050 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Баблси: Скляний баблс 45 см, напис включено" data-price="600"><img src="images/glass.jpg" alt=""><span>Скляний баблс 45 см, напис включено<br><small>600 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Баблси: Скляний баблс 60 см, напис включено" data-price="1100"><img src="images/glass.jpg" alt=""><span>Скляний баблс 60 см, напис включено<br><small>1100 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<h3>Декор і персоналізація</h3>
+<div class="pick" data-name="Декор і персоналізація: Помпони" data-price="50"><span>Помпони<br><small>50 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Декор і персоналізація: Стрічка-дощик" data-price="10"><span>Стрічка-дощик<br><small>10 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Декор і персоналізація: Стрічка «риб’ячий хвіст»" data-price="50"><span>Стрічка «риб’ячий хвіст»<br><small>50 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Декор і персоналізація: Стрічка з органзи" data-price="40"><span>Стрічка з органзи<br><small>40 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Декор і персоналізація: Бантики" data-price="45"><span>Бантики<br><small>45 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Декор і персоналізація: Фото" data-price="150"><span>Фото<br><small>150 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<div class="pick" data-name="Декор і персоналізація: Персональний напис" data-price="85"><span>Персональний напис<br><small>85 грн</small></span><button data-d="-1" aria-label="Менше">−</button><b>0</b><button data-d="1" aria-label="Більше">+</button></div>
+<textarea rows="3" placeholder="Побажання: кольори, цифри, текст напису"></textarea>
+</div>
+<button class="sum" disabled>Оберіть кульки</button>
+<script src="cart.js"></script>
+<script>
+const picks=[...document.querySelectorAll('.pick')], sum=document.querySelector('.sum');
+const colorsOf=p=>p.palette?[...p.palette.querySelectorAll('.color')].map(c=>({color:c.dataset.color,qty:+c.querySelector('b').textContent})).filter(c=>c.qty):[];
+const chosen=()=>picks.flatMap(p=>{
+  const base={price:+p.dataset.price,from:p.dataset.name.includes('(від)')};
+  const extra=p.palette?.querySelector('.extra input:checked')?.value;
+  if(extra) base.price+=80;
+  if(p.palette) return colorsOf(p).map(c=>({...base,name:`${p.dataset.name} (${p.kind}: ${c.color}${extra?', наповнення: '+extra:''})`,qty:c.qty}));
+  const qty=+p.querySelector('b').textContent;
+  return qty?[{...base,name:p.dataset.name,qty}]:[];
+});
+function update(){
+  const list=chosen(), total=list.reduce((s,i)=>s+i.price*i.qty,0);
+  sum.disabled=!list.length;
+  sum.textContent=list.length?`У кошик: ${list.some(i=>i.from)?'від ':''}${total} грн`:'Оберіть кульки';
+}
+const tpl=document.querySelector('#pal');
+picks.forEach(p=>{
+  if(/: (Фото|Персональний напис)$|^Фігурки:/.test(p.dataset.name)) return;
+  const label=p.querySelector('span'), open=document.createElement('button'), fill=/: Баблс (45|60) см$/.test(p.dataset.name), box=(fill?document.querySelector('#fill'):tpl).content.firstElementChild.cloneNode(true);
+  p.kind=fill?'наповнення':'колір';
+  if(p.dataset.name.endsWith('Без малюнка')) box.querySelectorAll('[data-color="Золотий"],[data-color="Срібний"]').forEach(c=>c.remove());
+  if(p.dataset.name.includes('Скляний')){
+    const id=p.dataset.price, opt=(v,t)=>`<label style="display:block;padding:6px 0 6px 16px"><input type="radio" name="f${id}" value="${v}"${v?'':' checked'}> ${t}</label>`;
+    box.insertAdjacentHTML('afterbegin','<div class="extra">'+opt('','Без наповнення')+opt('пінопласт','Пінопласт +80 грн')+opt('поталь','Поталь +80 грн')+'</div>');
+  }
+  open.type='button'; open.className='open'; open.setAttribute('aria-expanded','false');
+  open.textContent=label.firstChild.textContent+(fill?' ✨':' 🎨');
+  label.firstChild.replaceWith(open);
+  box.hidden=true; p.after(box); p.palette=box;
+  open.onclick=()=>{ box.hidden=!box.hidden; open.setAttribute('aria-expanded',!box.hidden); };
+});
+picks.forEach(p=>p.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{
+  const n=p.querySelector('b'); n.textContent=Math.max(0,+n.textContent + +b.dataset.d); update();
+}));
+sum.onclick=()=>{
+  let cart=[]; try{cart=JSON.parse(localStorage.getItem('cart'))||[]}catch{}
+  const note=document.querySelector('textarea').value.trim();
+  chosen().forEach((i,k)=>{
+    if(k===0&&note) i.name+=` [${note}]`;
+    const old=cart.find(c=>c.name===i.name);
+    if(old) old.qty+=i.qty; else cart.push(i);
+  });
+  try{localStorage.setItem('cart',JSON.stringify(cart))}catch{}
+  dispatchEvent(new Event('pageshow'));
+  picks.forEach(p=>p.querySelector('b').textContent=0); document.querySelector('textarea').value=''; update();
+  picks.filter(p=>p.palette).forEach(p=>{p.palette.querySelectorAll('.color').forEach(c=>{c.classList.remove('on');c.querySelector('b').textContent=0});const none=p.palette.querySelector('.extra input');if(none)none.checked=true;count(p)}); picks.forEach(p=>{if(p.palette)p.palette.hidden=true});
+  document.querySelector('dialog.cart').showModal();
+};
+
+function count(p){
+  const list=colorsOf(p);
+  p.querySelector('b').textContent=list.reduce((s,c)=>s+c.qty,0);
+  p.querySelector('.picked').textContent=list.map(c=>`${c.color}: ${c.qty} шт.`).join(', ');
+}
+picks.filter(p=>p.palette).forEach(p=>{
+  p.querySelectorAll('button[data-d]').forEach(b=>b.hidden=true);
+  const line=document.createElement('small'); line.className='picked'; p.querySelector('span').append(line);
+  p.palette.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{
+    const row=b.parentElement, q=row.querySelector('b');
+    q.textContent=Math.max(0,+q.textContent + +b.dataset.c);
+    row.classList.toggle('on',q.textContent!=='0');
+    count(p); update();
+  });
+});
+document.querySelectorAll('.extra input').forEach(i=>i.onchange=update);
+</script></body></html>
